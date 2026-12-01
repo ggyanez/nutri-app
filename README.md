@@ -46,6 +46,14 @@ Camera scanning uses the browser's `BarcodeDetector`, available in Chrome on And
 
 Import the repo in Vercel and add the same environment variables (none are `NEXT_PUBLIC_`: they never reach the browser). On Android, open the URL in Chrome → **Install app**.
 
+### Public demo
+
+A second Vercel project builds the same repo with `DEMO_MODE=1`, its own Turso database and a `CRON_SECRET`. It has no login and shows sample data (catalog foods only); Vercel Cron reseeds it every night (`/api/demo/reset`). To seed it the first time, migrate the demo database and call the reset route once:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://<demo-url>/api/demo/reset
+```
+
 ## Data model
 
 See [`db/migrations`](./db/migrations):

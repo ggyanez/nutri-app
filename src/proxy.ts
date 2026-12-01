@@ -1,7 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
+import { IS_DEMO } from "@/lib/demo";
 
 export async function proxy(request: NextRequest) {
+  // The demo has no login: everyone is in, and /login just goes home.
+  if (IS_DEMO) {
+    return request.nextUrl.pathname === "/login"
+      ? NextResponse.redirect(new URL("/", request.url))
+      : NextResponse.next();
+  }
+
   const authed = await isValidSessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   const onLogin = request.nextUrl.pathname === "/login";
 

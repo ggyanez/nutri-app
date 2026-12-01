@@ -1,4 +1,5 @@
 import { logout } from "@/app/actions";
+import { IS_DEMO } from "@/lib/demo";
 
 export default function SettingsPage() {
   return (
@@ -29,14 +30,16 @@ export default function SettingsPage() {
         al corte argentino.
       </section>
 
-      <form action={logout}>
-        <button
-          type="submit"
-          className="w-full rounded-2xl border border-line bg-surface py-3 font-medium text-danger"
-        >
-          Cerrar sesión
-        </button>
-      </form>
+      {!IS_DEMO && (
+        <form action={logout}>
+          <button
+            type="submit"
+            className="w-full rounded-2xl border border-line bg-surface py-3 font-medium text-danger"
+          >
+            Cerrar sesión
+          </button>
+        </form>
+      )}
     </div>
   );
 }

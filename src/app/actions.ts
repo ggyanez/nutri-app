@@ -16,12 +16,14 @@ import { FOOD_COLUMNS, getMeal, toFood } from "@/lib/data";
 import { cleanUnits, type Food, type FoodUnit, type Unit } from "@/lib/foods";
 import { fetchOffProduct, type OffHit } from "@/lib/off";
 import { searchProducts } from "@/lib/products";
+import { IS_DEMO } from "@/lib/demo";
 
 export type ActionResult<T = null> = { ok: true; data: T } | { ok: false; error: string };
 
 // ---------- auth ----------
 
 export async function login(_prev: string | null, formData: FormData): Promise<string | null> {
+  if (IS_DEMO) redirect("/");
   const password = String(formData.get("password") ?? "");
   if (!isValidPassword(password)) {
     // Slows down guessing; there's no rate limiting beyond this.
@@ -39,6 +41,7 @@ export async function login(_prev: string | null, formData: FormData): Promise<s
 }
 
 export async function logout(): Promise<void> {
+  if (IS_DEMO) redirect("/");
   (await cookies()).delete(SESSION_COOKIE);
   redirect("/login");
 }

@@ -26,4 +26,5 @@ Vocabulary: an *alimento* is a `food`; a *comida* is a `meal` — a saved group 
 - Number fields accept a decimal comma: parse with `parseDecimal`, display with `formatAmount` / `formatKcal`.
 - Light palette defined as Tailwind theme tokens in `src/app/globals.css`.
 - Local dev uses `TURSO_DATABASE_URL=file:local.db` (gitignored); the Turso credentials live only in Vercel.
+- Public demo: a second Vercel project (`nutri-app-demo`) builds this same repo with `DEMO_MODE=1` and its own Turso db (`nutri-app-demo`; run `npm run db:migrate:demo` too when adding a migration). `IS_DEMO` (`src/lib/demo.ts`) turns off login and shows a banner; `/api/demo/reset` (Vercel Cron in `vercel.json`, `CRON_SECRET`) reseeds it nightly from `src/lib/demo-seed.ts`, which uses only catalog foods. Any new login-related UI or paid integration must be gated by `IS_DEMO` too.
 - Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
